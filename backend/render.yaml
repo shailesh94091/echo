@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: echo-backend
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: NODE_ENV
+        value: production
+      - key: PGHOST
+        sync: false # User will input their Neon Tech DB host
+      - key: PGUSER
+        sync: false # User will input their Neon Tech DB user
+      - key: PGPASSWORD
+        sync: false # User will input their Neon Tech DB password
+      - key: PGDATABASE
+        sync: false # User will input their Neon Tech DB name
+      - key: PGPORT
+        value: 5432
+      - key: JWT_SECRET
+        generateValue: true # Render will automatically generate a secure secret
+      - key: SESSION_SECRET
+        generateValue: true # Render will automatically generate a secure secret
+      - key: ENCRYPTION_KEY
+        generateValue: true # Render will automatically generate a secure secret
+      - key: GEMINI_API_KEY
+        sync: false # User will input their Gemini API key
+      - key: FRONTEND_URL
+        sync: false # User will input their Vercel production frontend URL
